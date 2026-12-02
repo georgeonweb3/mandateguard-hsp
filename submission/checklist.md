@@ -13,7 +13,7 @@ Portal: https://dorahacks.io/hackathon/hskchainseoul/detail (registration handle
 - [ ] Foundry tests green; count quoted in README and writeup
 - [ ] Adversary eval table complete with 5 tx hashes in evidence/adversary-eval.json
 - [ ] Real-vs-simulated table accurate, HSP gateway status stated exactly
-- [ ] Humanizer + unslop pass on README and DoraHacks writeup; record date + file here: [FILL]
+- [ ] Humanizer + unslop pass on README and DoraHacks writeup; record date + file here: DoraHacks writeup humanized 2026-12-02 (submission/dorahacks-fields.md); README pass still owed after fill-readme produces final text
 
 ## DoraHacks fields
 
