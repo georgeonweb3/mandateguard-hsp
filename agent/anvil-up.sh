@@ -1,0 +1,10 @@
+#!/bin/bash
+export PATH="$HOME/.foundry/bin:$PATH"
+fuser -k 8545/tcp 2>/dev/null
+sleep 1
+nohup anvil --chain-id 133 --port 8545 > /tmp/anvil.log 2>&1 &
+sleep 2
+for a in 0xafCDE8f6C0bc914Ac126cBd5Fd4B31172247E826 0xEe728c8Be5E73D2168667098e23E27a5f3E3148B 0xB7671b8b3E2075E9154E60cBF5f6687Fb6a88Eb5 0x676Bb9C053C1D68B8FE620d8FC4D2b8c64541260 0xf165a7B070d2f7B4B326B15eb27B62a206A39293 0x7D8e0cDaeBdE71293B392e8BC7FDC8Aa591f4422 0x02A863AE74D3eD337612ce810995b967b8FB0c6e; do
+  cast rpc anvil_setBalance $a 0x56BC75E2D63100000 --rpc-url http://127.0.0.1:8545 > /dev/null
+done
+echo anvil-ready

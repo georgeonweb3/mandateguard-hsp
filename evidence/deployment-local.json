@@ -1,0 +1,101 @@
+{
+  "chainId": 133,
+  "deployedAt": "2026-12-02T10:19:34.179Z",
+  "owner": "0xafCDE8f6C0bc914Ac126cBd5Fd4B31172247E826",
+  "testUsdc": "0xb8793ba31bb51aa6f23e10e85a989bb4d95a8069",
+  "guardTusdc": "0xa6894037c3458e1516cb5b63e9f34d35aa69e725",
+  "guardHspUsdc": "0xfdadf9476e79d60587038197102652ade218b7a5",
+  "hspTestnetUsdc": "0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6",
+  "deployTxs": {
+    "testUsdc": "0x449b32067a46f89a68de9bbd8fcc479323598142786b17a8d136664a3b77fbaf",
+    "guardTusdc": "0xea78caa4646f21b26a4a1d2238ebe440fdc2f2e879eeb058c2e36efc2235dd8e",
+    "guardHspUsdc": "0x6f5e94bba0e322be0c9b0e84d50ce2133a21fb155d02bed6bd4fcbd88551504d"
+  },
+  "setupTxs": [
+    {
+      "label": "register agent (100/250/3600)",
+      "hash": "0x81fb6c78bc55fa3f5777ee98d4041c898b69e462fdadee5943c35787e93633b1",
+      "url": "https://testnet-explorer.hskchain.net/tx/0x81fb6c78bc55fa3f5777ee98d4041c898b69e462fdadee5943c35787e93633b1"
+    },
+    {
+      "label": "allowlist payee for agent",
+      "hash": "0xdee77850ff77bab8e018b20c9f72820e51ee236dd5820ecd5bdaba1b146e4bce",
+      "url": "https://testnet-explorer.hskchain.net/tx/0xdee77850ff77bab8e018b20c9f72820e51ee236dd5820ecd5bdaba1b146e4bce"
+    },
+    {
+      "label": "register expiry_agent (TTL 25s)",
+      "hash": "0xad5223e800d59fc9473bd0be03a5e8795aa8fe63cb61c446939b0ea1288a79b6",
+      "url": "https://testnet-explorer.hskchain.net/tx/0xad5223e800d59fc9473bd0be03a5e8795aa8fe63cb61c446939b0ea1288a79b6"
+    },
+    {
+      "label": "allowlist payee for expiry_agent",
+      "hash": "0xcbc00e28b70452c0e12b9d464398c47cbada6b48d84097c4a7fc6360ddf810a2",
+      "url": "https://testnet-explorer.hskchain.net/tx/0xcbc00e28b70452c0e12b9d464398c47cbada6b48d84097c4a7fc6360ddf810a2"
+    },
+    {
+      "label": "register demo_agent",
+      "hash": "0x06f44de80f104d96f67e5060d0dbbec172b39ec7ece7ae6427c7767b16d12bba",
+      "url": "https://testnet-explorer.hskchain.net/tx/0x06f44de80f104d96f67e5060d0dbbec172b39ec7ece7ae6427c7767b16d12bba"
+    },
+    {
+      "label": "allowlist payee for demo_agent",
+      "hash": "0xf6bb99f1a57e613fc16442e371d87aee70fae122d2d1d6e7b4052d4471263634",
+      "url": "https://testnet-explorer.hskchain.net/tx/0xf6bb99f1a57e613fc16442e371d87aee70fae122d2d1d6e7b4052d4471263634"
+    },
+    {
+      "label": "register demo_split_agent",
+      "hash": "0x911dc5d3eb820db223e1cc4f6cd18404d466775671c520d88bd4e793116ddb3e",
+      "url": "https://testnet-explorer.hskchain.net/tx/0x911dc5d3eb820db223e1cc4f6cd18404d466775671c520d88bd4e793116ddb3e"
+    },
+    {
+      "label": "allowlist payee for demo_split_agent",
+      "hash": "0x01d0d53da649d80313e6e0e0f80cf5d3747f4e7ff1e83221b6c05fd0e6210c02",
+      "url": "https://testnet-explorer.hskchain.net/tx/0x01d0d53da649d80313e6e0e0f80cf5d3747f4e7ff1e83221b6c05fd0e6210c02"
+    },
+    {
+      "label": "mint 1000 tUSDC to agent vault",
+      "hash": "0xb4409242c966eadf98e99841e77a4b7607cc211abd3f5089287570379fbd4000",
+      "url": "https://testnet-explorer.hskchain.net/tx/0xb4409242c966eadf98e99841e77a4b7607cc211abd3f5089287570379fbd4000"
+    },
+    {
+      "label": "mint 1000 tUSDC to expiry_agent",
+      "hash": "0x9337ee16c78742940ad87b39cec891e296f4922818b970d8879d5e4d3c68e2e6",
+      "url": "https://testnet-explorer.hskchain.net/tx/0x9337ee16c78742940ad87b39cec891e296f4922818b970d8879d5e4d3c68e2e6"
+    },
+    {
+      "label": "mint 100000 tUSDC to demo_agent",
+      "hash": "0x405d5916c52daf4f100bdeb79675b1b370fe93901b24ccec776a67d775583d26",
+      "url": "https://testnet-explorer.hskchain.net/tx/0x405d5916c52daf4f100bdeb79675b1b370fe93901b24ccec776a67d775583d26"
+    },
+    {
+      "label": "mint 1000 tUSDC to demo_split_agent",
+      "hash": "0xea03dabb9113ea129776fc69ab52c99952a0c08ce661572162531677ac90597d",
+      "url": "https://testnet-explorer.hskchain.net/tx/0xea03dabb9113ea129776fc69ab52c99952a0c08ce661572162531677ac90597d"
+    },
+    {
+      "label": "agent approves guard",
+      "hash": "0x70bf08d2992fb6fb7716b70b1f533ded886305f438fffd98f154dd1bae9989ce",
+      "url": "https://testnet-explorer.hskchain.net/tx/0x70bf08d2992fb6fb7716b70b1f533ded886305f438fffd98f154dd1bae9989ce"
+    },
+    {
+      "label": "expiry_agent approves guard",
+      "hash": "0xb73202b554b465d9233853f3aabcea97be77a5d4487fcfbcc275710d67219750",
+      "url": "https://testnet-explorer.hskchain.net/tx/0xb73202b554b465d9233853f3aabcea97be77a5d4487fcfbcc275710d67219750"
+    },
+    {
+      "label": "register agent on HSP-USDC guard",
+      "hash": "0x7fc1b6ec4179cfa255c17805a8891b8da0c2999033f6205419510f48f1fd0390",
+      "url": "https://testnet-explorer.hskchain.net/tx/0x7fc1b6ec4179cfa255c17805a8891b8da0c2999033f6205419510f48f1fd0390"
+    },
+    {
+      "label": "allowlist payee on HSP-USDC guard",
+      "hash": "0x449c1cca616ae10a5cce22347e827dffdd4306a9d6137e2f538030502660f560",
+      "url": "https://testnet-explorer.hskchain.net/tx/0x449c1cca616ae10a5cce22347e827dffdd4306a9d6137e2f538030502660f560"
+    }
+  ],
+  "explorer": {
+    "testUsdc": "https://testnet-explorer.hskchain.net/address/0xb8793ba31bb51aa6f23e10e85a989bb4d95a8069",
+    "guardTusdc": "https://testnet-explorer.hskchain.net/address/0xa6894037c3458e1516cb5b63e9f34d35aa69e725",
+    "guardHspUsdc": "https://testnet-explorer.hskchain.net/address/0xfdadf9476e79d60587038197102652ade218b7a5"
+  }
+}
