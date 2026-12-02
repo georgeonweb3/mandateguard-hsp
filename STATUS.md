@@ -27,8 +27,11 @@ This blocks: faucet funding, testnet deploy, testnet eval, HSP-live run, Vercel 
 GitHub push, edge-tts VO. Same failure mode as Nov 17; recovered on its own then.
 
 ## Parent actions, in order
-1. Faucet (browser): https://faucet.hsk.xyz → send 1 HSK to owner
-   0xafCDE8f6C0bc914Ac126cBd5Fd4B31172247E826 (Google Captcha on page; 1 HSK/24h/address).
+1. Faucet (browser): https://faucet.hsk.xyz → owner
+   0xafCDE8f6C0bc914Ac126cBd5Fd4B31172247E826 claimed Dec 2; drip is 0.1 HSK
+   (explorer-verified, tx 0x6ef38a05...), not 1. Agents faucet-funded directly
+   (0.1 each); fund-agents.mjs now only tops up shortfalls (0.02) with a 0.03
+   owner reserve for deploys.
 2. When shell egress returns: `bash run-testnet.sh` in this dir. It funds agents, deploys,
    runs eval + hsp-live, fills README, builds demo, renders VO video, commits.
 3. Verify contracts on explorer (Blockscout):
