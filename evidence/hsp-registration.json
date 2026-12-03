@@ -1,0 +1,20 @@
+{
+  "organization_name": "MandateGuard (HSK Horizon Hackathon)",
+  "email": "georgeterlumun3@gmail.com",
+  "description": "Agent payments with an on-chain mandate firewall for HSP",
+  "default_language": "en",
+  "service_rate": "0.0000",
+  "public_key_uncompressed_hex": "0480cb6a061a84240fa86f43b602b3c90b492523fd7e3659e58eda585e8ff31d433a21e8cc78e8ca7603e305e609740a3903b3ee2d8e4e32505a3c0f4d526053c4",
+  "supported_chain_tokens": [
+    {
+      "network": "hashkey-testnet",
+      "chain_id": 133,
+      "token": "USDC",
+      "contract": "0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6",
+      "decimals": 6,
+      "stablecoin": true,
+      "protocol": "EIP-3009"
+    }
+  ],
+  "note": "Submit to HSP operations for an organization invite; then create an app in the merchant console for app_key/app_secret. Merchant private key held locally in .keys/ (chmod 600), never committed. Generated 2026-12-03; gateway order not yet attempted (no merchant credentials)."
+}

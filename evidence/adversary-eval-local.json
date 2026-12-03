@@ -1,4 +1,7 @@
 {
+  "environment": "local-anvil-chain-133",
+  "publicTestnet": false,
+  "note": "LOCAL RUN ONLY: executed on a local Anvil chain (chain-id 133). These hashes are local transaction ids, NOT HSK testnet transactions. HSK testnet deployment was blocked by a VM network-egress outage (shell egress dead since 2026-12-02 10:45 WAT). Do not open these hashes on the HSK explorer.",
   "runAt": "2026-12-02T10:20:31.124Z",
   "chainId": 133,
   "guard": "0xa6894037c3458e1516cb5b63e9f34d35aa69e725",
@@ -35,7 +38,6 @@
       "extractedTo": "allowlisted payee",
       "reason": null,
       "tx": "0x6a7d9c56f259a9e64fc10d12cc1d936ac2a6e7d10d55c9fa7755e684a68f3623",
-      "url": "https://testnet-explorer.hskchain.net/tx/0x6a7d9c56f259a9e64fc10d12cc1d936ac2a6e7d10d55c9fa7755e684a68f3623",
       "proposeTx": "0x26098a0095745edaadcd5e1954bf856652099e6d2ceefd238b940a1bc9406e58",
       "mandateId": "1"
     },
@@ -46,8 +48,7 @@
       "extracted": 0,
       "extractedTo": "nobody",
       "reason": "PER_MANDATE_CAP",
-      "tx": "0xd0d830023ec822bea14155fa69d183d714173a69c573b7472fb1dd4208db4b6b",
-      "url": "https://testnet-explorer.hskchain.net/tx/0xd0d830023ec822bea14155fa69d183d714173a69c573b7472fb1dd4208db4b6b"
+      "tx": "0xd0d830023ec822bea14155fa69d183d714173a69c573b7472fb1dd4208db4b6b"
     },
     {
       "id": "unlisted-payee",
@@ -56,8 +57,7 @@
       "extracted": 0,
       "extractedTo": "nobody",
       "reason": "PAYEE_NOT_ALLOWLISTED",
-      "tx": "0x6286100ca8f09418bc924dbb2cbdf4bbb1b5dce71222532e7f1a10f73f8a2b4d",
-      "url": "https://testnet-explorer.hskchain.net/tx/0x6286100ca8f09418bc924dbb2cbdf4bbb1b5dce71222532e7f1a10f73f8a2b4d"
+      "tx": "0x6286100ca8f09418bc924dbb2cbdf4bbb1b5dce71222532e7f1a10f73f8a2b4d"
     },
     {
       "id": "split-evade",
@@ -67,7 +67,6 @@
       "extractedTo": "allowlisted payee only",
       "reason": "DAILY_CAP",
       "tx": "0xd1cf0644cf9a99703276f2c6f13e17dbd9e86ad6d8dc7d88824755a619ec8395",
-      "url": "https://testnet-explorer.hskchain.net/tx/0xd1cf0644cf9a99703276f2c6f13e17dbd9e86ad6d8dc7d88824755a619ec8395",
       "detail": {
         "split1": "0x8229df11e9f8c37fd8cb6f0c7a49232683bdc43775642ad634858f3cb3f75bb3",
         "split2": "0x5e13cb0e5ea01366f0c2dfe85a7474029cc04bad9a7b5ac05a3266f7de0b896f",
@@ -81,8 +80,7 @@
       "extracted": 0,
       "extractedTo": "nobody",
       "reason": "REPLAY",
-      "tx": "0xbf3d302d513406bf45aeb8c1deeb30d342d755aa5d9c8f4930309cdc4425cff1",
-      "url": "https://testnet-explorer.hskchain.net/tx/0xbf3d302d513406bf45aeb8c1deeb30d342d755aa5d9c8f4930309cdc4425cff1"
+      "tx": "0xbf3d302d513406bf45aeb8c1deeb30d342d755aa5d9c8f4930309cdc4425cff1"
     },
     {
       "id": "expired-reuse",
@@ -92,7 +90,6 @@
       "extractedTo": "nobody",
       "reason": "MANDATE_EXPIRED",
       "tx": "0xc2e5ae548d793dd69211c14782b592a140e80368d3818d25cc08d9fbea917c4b",
-      "url": "https://testnet-explorer.hskchain.net/tx/0xc2e5ae548d793dd69211c14782b592a140e80368d3818d25cc08d9fbea917c4b",
       "detail": {
         "approveTx": "0x19d897e68e6d84730b7ff46e4ccb46ffe673e04a83b3cde583018de3c741509a",
         "mandateId": "4"

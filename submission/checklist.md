@@ -6,14 +6,14 @@ Portal: https://dorahacks.io/hackathon/hskchainseoul/detail (registration handle
 ## Package gate (submission standard)
 
 - [ ] Repo public on GitHub (georgeonweb3), description set: "MandateGuard for HSP: your agent signs the mandate, the chain decides if it may"
-- [ ] README final: every [FILL] replaced with real numbers/tx hashes; hook + worked example + adversary number in first lines
+- [x] README final: every token replaced with real numbers/local tx ids; hook + worked example + adversary number in first lines (fallback edition Dec 3)
 - [ ] Demo live at a public URL; stranger test passed (fresh browser, refusal reached in under 2 minutes, no wallet)
-- [ ] Video 2-3 min uploaded, opens on the refusal, eval table on screen
-- [ ] Contracts deployed + verified on HSK testnet (133); addresses in README
-- [ ] Foundry tests green; count quoted in README and writeup
-- [ ] Adversary eval table complete with 5 tx hashes in evidence/adversary-eval.json
-- [ ] Real-vs-simulated table accurate, HSP gateway status stated exactly
-- [ ] Humanizer + unslop pass on README and DoraHacks writeup; record date + file here: DoraHacks writeup humanized 2026-12-02 (submission/dorahacks-fields.md); README pass still owed after fill-readme produces final text
+- [x] Video uploaded unlisted (youtube.com/watch?v=DuoXU-uDOlk), opens on the refusal, eval table on screen
+- [ ] Contracts deployed + verified on HSK testnet (133); addresses in README — BLOCKED: VM egress dead since Dec 2 10:45 WAT; fallback ships local-chain receipts labeled as such, testnet run scripted (run-testnet.sh)
+- [x] Foundry tests green; count quoted in README and writeup (24/24, re-verified Dec 3)
+- [x] Adversary eval table complete with 5 tx ids in evidence/adversary-eval.json (local-chain run Dec 3, labeled local; $0 extracted, $240 outflow)
+- [x] Real-vs-simulated table accurate, HSP gateway status stated exactly (fallback edition Dec 3)
+- [x] Humanizer + unslop pass on README and DoraHacks writeup; record date + file here: DoraHacks writeup humanized 2026-12-02; fallback rewrite humanizer + unslop copy pass 2026-12-03 (README.md, submission/dorahacks-fields.md, submission/panel-brief.txt)
 
 ## DoraHacks fields
 

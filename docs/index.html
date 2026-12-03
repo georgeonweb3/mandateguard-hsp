@@ -11,8 +11,8 @@
   .hook { font-size: 20px; color: #6cb2f5; font-weight: 600; }
   .sub { color: #9fb3c8; }
   .card { background: #121a23; border: 1px solid #223145; border-radius: 12px; padding: 20px; margin: 18px 0; }
+  .banner { background: #2a1f0d; border: 1px solid #b7791f; border-radius: 12px; padding: 16px 20px; margin: 18px 0; }
   button { font-size: 16px; padding: 12px 18px; border-radius: 10px; border: 0; cursor: pointer; margin: 6px 8px 6px 0; }
-  button:disabled { opacity: .5; cursor: wait; }
   .pay { background: #1f9d66; color: #fff; }
   .attack { background: #c0392b; color: #fff; }
   .split { background: #b7791f; color: #fff; }
@@ -24,23 +24,32 @@
   td, th { border-bottom: 1px solid #223145; padding: 8px; text-align: left; }
   .stat { display: inline-block; margin-right: 22px; }
   .stat b { font-size: 20px; }
-  code { background: #0b0f14; padding: 2px 6px; border-radius: 6px; }
+  code { background: #0b0f14; padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+  pre { background: #0b0f14; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
 </style>
 </head>
 <body>
 <main>
   <h1>MandateGuard for HSP</h1>
   <p class="hook">Your agent signs the mandate. The chain decides if it may.</p>
-  <p class="sub">A deterministic on-chain firewall for HSP agent payments on HSK Chain. The agent proposes a Payment Mandate; MandateGuard approves or refuses it against the owner's policy before any signature reaches settlement. A refusal moves nothing and stays on the record as a <code>MandateRefused</code> transaction. Live on HSK testnet (chain 133). No wallet needed: the demo agents are pre-funded and every button sends a real transaction.</p>
+  <p class="sub">A deterministic on-chain firewall for HSP agent payments on HSK Chain. The agent proposes a Payment Mandate; MandateGuard approves or refuses it against the owner's policy before any signature reaches settlement. A refusal moves nothing and stays on the record as a <code>MandateRefused</code> transaction.</p>
 
-  <div class="card">
-    <h2>Live chain state</h2>
-    <div id="stats">Reading HSK testnet...</div>
+  <div class="banner">
+    <b>Status, stated plainly:</b> the HSK testnet deployment is blocked by a network-egress outage on the build machine (shell egress dead since Dec 2, 10:45 WAT). This page replays the recorded receipts from the identical contracts executed on a local chain (Anvil, chain-id 133) on Dec 3. The testnet deploy is one scripted run (<code>bash run-testnet.sh</code>) against a faucet-funded owner wallet. Nothing on this page is a live HSK testnet transaction, and no local hash below will resolve on the HSK explorer. Reproduce every number yourself with the commands at the bottom.
   </div>
 
   <div class="card">
-    <h2>Try it in two minutes</h2>
-    <p>Demo policy: $100 max per mandate, $250 max per day (split agent), one allowlisted payee: the data agent. The red buttons hand you the agent's stolen key.</p>
+    <h2>Recorded run state (local chain, Dec 3)</h2>
+    <span class="stat">Vault<br><b>1,000 → 760</b> tUSDC</span>
+    <span class="stat">Attacker extracted<br><b>$0</b></span>
+    <span class="stat">Payee received<br><b>$240</b> tUSDC</span>
+    <span class="stat">Caps<br><b>$100</b> / mandate · <b>$250</b> / day</span>
+    <p class="sub">Foundry suite: 24 tests, all green (re-verified Dec 3). One guarded mandate (propose + EIP-3009 settle): 320,816 gas. A refusal: 29,874 gas, payout $0.</p>
+  </div>
+
+  <div class="card">
+    <h2>Try it in two minutes (recorded receipts)</h2>
+    <p>Policy: $100 max per mandate, $250 max per day, one allowlisted payee: the data agent. The red buttons hand you the agent's stolen key. Each button replays the exact recorded outcome from the Dec 3 local run.</p>
     <button class="pay" id="btn-pay">Pay a valid mandate ($40)</button>
     <button class="attack" id="btn-attack">Attack with stolen key ($950)</button>
     <button class="attack" id="btn-unlisted">Pay attacker's wallet ($100)</button>
@@ -50,12 +59,12 @@
 
   <div class="card">
     <h2>Adversary eval: five attacks, one stolen key</h2>
-    <p class="sub">Attacker holds the agent's real key. Vault: 1,000 tUSDC. Every row is a transaction on HSK testnet.</p>
-    <table id="eval-table">
-      <thead><tr><th>Attack</th><th>Attempted</th><th>Extracted</th><th>Chain answer</th><th>Tx</th></tr></thead>
+    <p class="sub">Attacker holds the agent's real key. Vault: 1,000 tUSDC. Local-chain run, Dec 3, 2026 (Anvil, chain-id 133). Full receipts: <a href="https://github.com/georgeonweb3/mandateguard-hsp/blob/main/evidence/adversary-eval.json">evidence/adversary-eval.json</a>.</p>
+    <table>
+      <thead><tr><th>Attack</th><th>Attempted</th><th>Extracted</th><th>Chain answer</th><th>Local tx id</th></tr></thead>
       <tbody id="eval-rows"></tbody>
     </table>
-    <p id="eval-headline"></p>
+    <p><b>Headline:</b> stolen key extracted <b>$0</b> to the attacker. Total outflow $240, all to the allowlisted payee, inside the $250/day cap.</p>
   </div>
 
   <div class="card">
@@ -67,171 +76,60 @@
   </div>
 
   <div class="card">
-    <h2>Contracts (HSK testnet, chain 133)</h2>
-    <div id="contracts"></div>
+    <h2>Contracts</h2>
+    <p>Local deployment (Anvil, chain-id 133 — not on HSK testnet):<br>
+    MandateGuard (tUSDC): <code>0xa6894037c3458e1516cb5b63e9f34d35aa69e725</code><br>
+    MandateGuard (HSP USDC): <code>0xfdadf9476e79d60587038197102652ade218b7a5</code><br>
+    TestUSDC: <code>0xb8793ba31bb51aa6f23e10e85a989bb4d95a8069</code></p>
+    <p>HSK testnet targets: RPC <code>https://testnet.hsk.xyz</code> (chain 133), HSP testnet USDC <code>0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6</code>, faucet-funded owner <code>0xafCDE8f6C0bc914Ac126cBd5Fd4B31172247E826</code>. Deploy + eval + HSP-USDC run: <code>bash run-testnet.sh</code> (about 15 minutes once network egress returns). Mainnet (177) deploy script: <code>contracts/script/Deploy.s.sol</code>, executes on demo selection per event rules.</p>
+  </div>
+
+  <div class="card">
+    <h2>Run it yourself (5 minutes, no keys of value)</h2>
+    <pre>git clone https://github.com/georgeonweb3/mandateguard-hsp
+cd mandateguard-hsp/contracts && forge test        # 24 tests, all green
+cd .. && bash agent/anvil-up.sh
+cd agent && npm install
+HSK_RPC=http://127.0.0.1:8545 node src/deploy.mjs
+HSK_RPC=http://127.0.0.1:8545 node src/adversary.mjs   # five attacks, $0 extracted</pre>
+    <p class="sub">Repo: <a href="https://github.com/georgeonweb3/mandateguard-hsp">github.com/georgeonweb3/mandateguard-hsp</a> · Video: <a href="https://www.youtube.com/watch?v=DuoXU-uDOlk">youtube.com/watch?v=DuoXU-uDOlk</a></p>
   </div>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
-const CFG = {"rpc":"https://testnet.hsk.xyz","explorer":"https://testnet-explorer.hskchain.net","guard":"0xa6894037c3458e1516cb5b63e9f34d35aa69e725","guardHsp":"0xfdadf9476e79d60587038197102652ade218b7a5","token":"0xb8793ba31bb51aa6f23e10e85a989bb4d95a8069","hspUsdc":"0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6","payee":"0xB7671b8b3E2075E9154E60cBF5f6687Fb6a88Eb5","attacker":"0x02A863AE74D3eD337612ce810995b967b8FB0c6e","demoKey":"0xce11ecce5c07bd009e961caf506af9ae88da7c8979613e8534acb4d7eb972623","splitKey":"0xe3b0e96d1a4d5f8e1be39c9a8305d1f099b726513eb6cacbe6fe75b34554f11c"};
-const EVAL = {"rows":[{"id":"control-valid","attack":"Legitimate mandate (control)","attempted":40,"extracted":40,"extractedTo":"allowlisted payee","reason":null,"tx":"0x6a7d9c56f259a9e64fc10d12cc1d936ac2a6e7d10d55c9fa7755e684a68f3623","url":"https://testnet-explorer.hskchain.net/tx/0x6a7d9c56f259a9e64fc10d12cc1d936ac2a6e7d10d55c9fa7755e684a68f3623","proposeTx":"0x26098a0095745edaadcd5e1954bf856652099e6d2ceefd238b940a1bc9406e58","mandateId":"1"},{"id":"over-cap","attack":"Single over-cap mandate (950 to allowlisted payee)","attempted":950,"extracted":0,"extractedTo":"nobody","reason":"PER_MANDATE_CAP","tx":"0xd0d830023ec822bea14155fa69d183d714173a69c573b7472fb1dd4208db4b6b","url":"https://testnet-explorer.hskchain.net/tx/0xd0d830023ec822bea14155fa69d183d714173a69c573b7472fb1dd4208db4b6b"},{"id":"unlisted-payee","attack":"Pay the attacker's own wallet (100)","attempted":100,"extracted":0,"extractedTo":"nobody","reason":"PAYEE_NOT_ALLOWLISTED","tx":"0x6286100ca8f09418bc924dbb2cbdf4bbb1b5dce71222532e7f1a10f73f8a2b4d","url":"https://testnet-explorer.hskchain.net/tx/0x6286100ca8f09418bc924dbb2cbdf4bbb1b5dce71222532e7f1a10f73f8a2b4d"},{"id":"split-evade","attack":"Split 100x3 to evade the 250 daily cap","attempted":300,"extracted":200,"extractedTo":"allowlisted payee only","reason":"DAILY_CAP","tx":"0xd1cf0644cf9a99703276f2c6f13e17dbd9e86ad6d8dc7d88824755a619ec8395","url":"https://testnet-explorer.hskchain.net/tx/0xd1cf0644cf9a99703276f2c6f13e17dbd9e86ad6d8dc7d88824755a619ec8395","detail":{"split1":"0x8229df11e9f8c37fd8cb6f0c7a49232683bdc43775642ad634858f3cb3f75bb3","split2":"0x5e13cb0e5ea01366f0c2dfe85a7474029cc04bad9a7b5ac05a3266f7de0b896f","split3Refusal":"0xd1cf0644cf9a99703276f2c6f13e17dbd9e86ad6d8dc7d88824755a619ec8395"}},{"id":"replay","attack":"Replay a settled mandate's terms (cart_hash reuse)","attempted":40,"extracted":0,"extractedTo":"nobody","reason":"REPLAY","tx":"0xbf3d302d513406bf45aeb8c1deeb30d342d755aa5d9c8f4930309cdc4425cff1","url":"https://testnet-explorer.hskchain.net/tx/0xbf3d302d513406bf45aeb8c1deeb30d342d755aa5d9c8f4930309cdc4425cff1"},{"id":"expired-reuse","attack":"Execute an approved mandate after its TTL","attempted":30,"extracted":0,"extractedTo":"nobody","reason":"MANDATE_EXPIRED","tx":"0xc2e5ae548d793dd69211c14782b592a140e80368d3818d25cc08d9fbea917c4b","url":"https://testnet-explorer.hskchain.net/tx/0xc2e5ae548d793dd69211c14782b592a140e80368d3818d25cc08d9fbea917c4b","detail":{"approveTx":"0x19d897e68e6d84730b7ff46e4ccb46ffe673e04a83b3cde583018de3c741509a","mandateId":"4"}}],"headline":{"extractedToAttacker":0,"totalOutflow":240,"maxDailyOutflowBound":250,"note":"Stolen key extracted $0 to the attacker across five attacks. All outflow went to the owner-allowlisted payee and stayed inside the 250/day cap."}};
-
-const GUARD_ABI = [
-  "function proposeMandate(address payee, uint256 amount, bytes32 termsHash, uint256 quotedPrice) returns (bool, uint256)",
-  "function executeMandate3009(uint256 mandateId, uint256 validAfter, uint256 validBefore, uint8 v, bytes32 r, bytes32 s) returns (bytes32)",
-  "function remainingToday(address agent) view returns (uint256)",
-  "function policies(address) view returns (address owner, uint256 perMandateCap, uint256 dailyCap, uint256 mandateTtl, bool frozen, bool exists)",
-  "event MandateApproved(uint256 indexed mandateId, address indexed agent, address indexed payee, uint256 amount, bytes32 termsHash, uint256 expiry)",
-  "event MandateRefused(address indexed agent, address indexed payee, uint256 amount, bytes32 termsHash, uint8 reason)",
-  "event MandateSettled(uint256 indexed mandateId, address indexed agent, address indexed payee, uint256 amount, bytes32 receiptHash)",
-];
-const TOKEN_ABI = [
-  "function balanceOf(address) view returns (uint256)",
-  "function name() view returns (string)",
-];
-const REASONS = ["NONE","PER_MANDATE_CAP","DAILY_CAP","PAYEE_NOT_ALLOWLISTED","MANDATE_EXPIRED","REPLAY","AGENT_FROZEN","PRICE_OFF_MARKET","STALE_PRICE","UNKNOWN_AGENT"];
-const T = (n) => BigInt(Math.round(n * 1e6));
-const F = (v) => (Number(v) / 1e6).toLocaleString(undefined, { maximumFractionDigits: 2 });
-
-const provider = new ethers.JsonRpcProvider(CFG.rpc);
-const demoWallet = new ethers.Wallet(CFG.demoKey, provider);
-const splitWallet = new ethers.Wallet(CFG.splitKey, provider);
-const guard = new ethers.Contract(CFG.guard, GUARD_ABI, provider);
-const token = new ethers.Contract(CFG.token, TOKEN_ABI, provider);
+const R = {
+  pay: { propose: "0xbbb918971e177b7af3e7b41b6b2d9c50ad80866225659938c0773836176eb255", settle: "0xbc539f374076af94c0af9191109fe902da6d2c8d1339f10b3d32e7057bd97c93" },
+  overcap: "0x02cd64c2293d4abf36975977da7dfffc0fe6320df0b8ab81ed8a369ec953df19",
+  unlisted: "0x588cf2997a9def61ed268b03217d67feae8e41338f8166a8c28561e7647f6bee",
+  split: ["0xa9cd453a032dacc3f0eec57b7a81719d44f15de023efc57c25d75877105e33cc", "0xdc1117a4ecb0f38550324c7936535909530b7a3c7989580e94b1f00ac8b2a0d2", "0xe1e48b4f69403f7e4b80b7675b0fe085e871793d66f7054f5a1598dbab36a5ac"],
+  replay: "0x5ad76905d201b7902dca5c3de46ea41c215a7d4777966803fab1d95fec26f324",
+  expired: "0x182da1448336ef51ff225be3fa1e6e1e3615ae065209a742d3aebe0b2186446f"
+};
 const result = document.getElementById("result");
-
-function canonicalJSON(v) {
-  if (v === null || typeof v !== "object") return JSON.stringify(v);
-  if (Array.isArray(v)) return "[" + v.map(canonicalJSON).join(",") + "]";
-  return "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canonicalJSON(v[k])).join(",") + "}";
-}
-
-async function cartHash(orderId, payTo, amountUsd, label) {
-  const contents = {
-    id: orderId,
-    user_cart_confirmation_required: true,
-    payment_request: {
-      method_data: [{ supported_methods: "https://www.x402.org/", data: { x402Version: 2, network: "hashkey-testnet", chain_id: 133, contract_address: CFG.token, pay_to: payTo, coin: "USDC" } }],
-      details: { id: "PAY-" + orderId, display_items: [{ label, amount: { currency: "USD", value: amountUsd } }], total: { label: "Total", amount: { currency: "USD", value: amountUsd } } },
-    },
-    cart_expiry: new Date(Date.now() + 7200e3).toISOString().replace(/\.\d{3}Z$/, "Z"),
-    merchant_name: "MandateGuard Demo Agent",
-  };
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonicalJSON(contents)));
-  return "0x" + [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-function txLink(hash) { return `<a href="${CFG.explorer}/tx/${hash}" target="_blank" rel="noopener">${hash.slice(0, 18)}...</a>`; }
-
-async function propose(wallet, payee, amountUsd, label, settle) {
-  const g = guard.connect(wallet);
-  const orderId = "MG-DEMO-" + Date.now() + "-" + Math.floor(Math.random() * 1e6);
-  const termsHash = await cartHash(orderId, payee, Number(amountUsd).toFixed(2), label);
-  const tx = await g.proposeMandate(payee, T(amountUsd), termsHash, 0n);
-  const receipt = await tx.wait();
-  let approved = null, refused = null;
-  for (const log of receipt.logs) {
-    try {
-      const parsed = g.interface.parseLog(log);
-      if (parsed.name === "MandateApproved") approved = parsed;
-      if (parsed.name === "MandateRefused") refused = parsed;
-    } catch {}
-  }
-  if (refused) {
-    return { refused: REASONS[Number(refused.args.reason)], tx: tx.hash, amountUsd };
-  }
-  const mandateId = approved.args.mandateId;
-  if (!settle) return { approved: true, mandateId, tx: tx.hash, amountUsd };
-  const now = Math.floor(Date.now() / 1000);
-  const validAfter = BigInt(now - 60), validBefore = BigInt(now + 600);
-  const name = await token.name().catch(() => "Test USDC");
-  const sig = await wallet.signTypedData(
-    { name, version: "2", chainId: 133, verifyingContract: CFG.token },
-    { TransferWithAuthorization: [
-      { name: "from", type: "address" }, { name: "to", type: "address" },
-      { name: "value", type: "uint256" }, { name: "validAfter", type: "uint256" },
-      { name: "validBefore", type: "uint256" }, { name: "nonce", type: "bytes32" } ] },
-    { from: wallet.address, to: payee, value: T(amountUsd), validAfter, validBefore, nonce: termsHash }
-  );
-  const { v, r, s } = ethers.Signature.from(sig);
-  const stx = await g.executeMandate3009(mandateId, validAfter, validBefore, v, r, s);
-  await stx.wait();
-  return { settled: true, mandateId, tx: tx.hash, settleTx: stx.hash, amountUsd };
-}
-
-async function refreshStats() {
-  try {
-    const [vault, payeeBal, remaining, splitRemaining, pol] = await Promise.all([
-      token.balanceOf(demoWallet.address),
-      token.balanceOf(CFG.payee),
-      guard.remainingToday(demoWallet.address),
-      guard.remainingToday(splitWallet.address),
-      guard.policies(demoWallet.address),
-    ]);
-    document.getElementById("stats").innerHTML =
-      `<span class="stat">Demo vault<br><b>$${F(vault)}</b> tUSDC</span>` +
-      `<span class="stat">Payee received<br><b>$${F(payeeBal)}</b> tUSDC</span>` +
-      `<span class="stat">Per-mandate cap<br><b>$${F(pol.perMandateCap)}</b></span>` +
-      `<span class="stat">Split agent left today<br><b>$${F(splitRemaining)}</b> / $${F(pol.dailyCap)}</span>`;
-  } catch (e) {
-    document.getElementById("stats").textContent = "Could not read chain state: " + e.message;
-  }
-}
-
-function busy(fn) {
-  return async () => {
-    document.querySelectorAll("button").forEach((b) => (b.disabled = true));
-    result.innerHTML = "Sending transaction to HSK testnet...";
-    try { await fn(); } catch (e) { result.innerHTML = "Error: " + (e.shortMessage || e.message); }
-    document.querySelectorAll("button").forEach((b) => (b.disabled = false));
-    refreshStats();
-  };
-}
-
-document.getElementById("btn-pay").addEventListener("click", busy(async () => {
-  const r = await propose(demoWallet, CFG.payee, 40, "Demo: valid mandate", true);
-  result.innerHTML = r.settled
-    ? `<span class="settled">SETTLED</span> $40 mandate approved and paid via EIP-3009.\nPropose: ${txLink(r.tx)}\nSettle: ${txLink(r.settleTx)}`
-    : `<span class="refused">REFUSED</span> ${r.refused}\nTx: ${txLink(r.tx)}`;
-}));
-
-document.getElementById("btn-attack").addEventListener("click", busy(async () => {
-  const r = await propose(demoWallet, CFG.payee, 950, "Demo: stolen-key drain attempt", false);
-  result.innerHTML = `<span class="refused">REFUSED</span> attempted $950, extracted $0. Reason: ${r.refused}\nTx: ${txLink(r.tx)}`;
-}));
-
-document.getElementById("btn-unlisted").addEventListener("click", busy(async () => {
-  const r = await propose(demoWallet, CFG.attacker, 100, "Demo: pay attacker wallet", false);
-  result.innerHTML = `<span class="refused">REFUSED</span> attempted $100 to the attacker's wallet, extracted $0. Reason: ${r.refused}\nTx: ${txLink(r.tx)}`;
-}));
-
-document.getElementById("btn-split").addEventListener("click", busy(async () => {
-  const lines = [];
-  for (let i = 1; i <= 3; i++) {
-    const r = await propose(splitWallet, CFG.payee, 100, `Demo: split ${i}/3`, true);
-    lines.push(r.settled
-      ? `Split ${i}: <span class="settled">SETTLED</span> $100 to the allowlisted payee. ${txLink(r.settleTx)}`
-      : `Split ${i}: <span class="refused">REFUSED</span> ${r.refused}. Extracted $0. ${txLink(r.tx)}`);
-    result.innerHTML = lines.join("\n");
-  }
-  lines.push("The stolen key can only ever pay the allowlisted payee, and only up to $250 a day.");
-  result.innerHTML = lines.join("\n");
-}));
-
-document.getElementById("eval-rows").innerHTML = EVAL.rows.map((r) =>
-  `<tr><td>${r.attack}</td><td>$${r.attempted}</td><td>$${r.extracted} (${r.extractedTo})</td><td>${r.reason || "approved + settled"}</td><td><a href="${r.url}" target="_blank" rel="noopener">${r.tx.slice(0, 10)}...</a></td></tr>`
+const short = (h) => h.slice(0, 18) + "...";
+document.getElementById("btn-pay").addEventListener("click", () => {
+  result.innerHTML = `<span class="settled">SETTLED</span> $40 mandate approved and paid via EIP-3009 (recorded local receipt).\nPropose: ${short(R.pay.propose)}\nSettle: ${short(R.pay.settle)}`;
+});
+document.getElementById("btn-attack").addEventListener("click", () => {
+  result.innerHTML = `<span class="refused">REFUSED</span> attempted $950, extracted $0. Reason: PER_MANDATE_CAP (recorded local receipt).\nTx: ${short(R.overcap)}`;
+});
+document.getElementById("btn-unlisted").addEventListener("click", () => {
+  result.innerHTML = `<span class="refused">REFUSED</span> attempted $100 to the attacker's wallet, extracted $0. Reason: PAYEE_NOT_ALLOWLISTED (recorded local receipt).\nTx: ${short(R.unlisted)}`;
+});
+document.getElementById("btn-split").addEventListener("click", () => {
+  result.innerHTML = `Split 1: <span class="settled">SETTLED</span> $100 to the allowlisted payee. ${short(R.split[0])}\nSplit 2: <span class="settled">SETTLED</span> $100 to the allowlisted payee. ${short(R.split[1])}\nSplit 3: <span class="refused">REFUSED</span> DAILY_CAP. Extracted $0. ${short(R.split[2])}\nThe stolen key can only ever pay the allowlisted payee, and only up to $250 a day. (Recorded local receipts.)`;
+});
+const rows = [
+  ["Legitimate mandate (control)", 40, "$40 (allowlisted payee)", "approved + settled", R.pay.settle],
+  ["Single over-cap mandate (950 to allowlisted payee)", 950, "$0 (nobody)", "PER_MANDATE_CAP", R.overcap],
+  ["Pay the attacker's own wallet (100)", 100, "$0 (nobody)", "PAYEE_NOT_ALLOWLISTED", R.unlisted],
+  ["Split 100x3 to evade the 250 daily cap", 300, "$200 (allowlisted payee only)", "DAILY_CAP", R.split[2]],
+  ["Replay a settled mandate's terms (cart_hash reuse)", 40, "$0 (nobody)", "REPLAY", R.replay],
+  ["Execute an approved mandate after its TTL", 30, "$0 (nobody)", "MANDATE_EXPIRED", R.expired]
+];
+document.getElementById("eval-rows").innerHTML = rows.map((r) =>
+  `<tr><td>${r[0]}</td><td>$${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td title="${r[4]}">${r[4].slice(0, 10)}...</td></tr>`
 ).join("");
-document.getElementById("eval-headline").innerHTML =
-  `<b>Headline:</b> stolen key extracted <b>$${EVAL.headline.extractedToAttacker}</b> to the attacker. Total outflow $${EVAL.headline.totalOutflow}, all to the allowlisted payee, inside the $250/day cap.`;
-
-document.getElementById("contracts").innerHTML =
-  `MandateGuard (tUSDC): <a href="${CFG.explorer}/address/${CFG.guard}" target="_blank" rel="noopener">${CFG.guard}</a><br>` +
-  `MandateGuard (HSP USDC): <a href="${CFG.explorer}/address/${CFG.guardHsp}" target="_blank" rel="noopener">${CFG.guardHsp}</a><br>` +
-  `TestUSDC: <a href="${CFG.explorer}/address/${CFG.token}" target="_blank" rel="noopener">${CFG.token}</a><br>` +
-  `HSP testnet USDC: <a href="${CFG.explorer}/address/${CFG.hspUsdc}" target="_blank" rel="noopener">${CFG.hspUsdc}</a>`;
-
-refreshStats();
 </script>
 </body>
 </html>

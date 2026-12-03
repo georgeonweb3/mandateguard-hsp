@@ -1,5 +1,8 @@
 {
-  "runAt": "2026-12-02T10:20:31.124Z",
+  "environment": "local-anvil-chain-133",
+  "publicTestnet": false,
+  "note": "LOCAL RUN ONLY: executed on a local Anvil chain (chain-id 133) on this build machine. These hashes are local transaction ids, NOT HSK testnet transactions. HSK testnet deployment was blocked by a VM network-egress outage (shell egress dead since 2026-12-02 10:45 WAT); the identical bytecode deploys to HSK testnet with run-testnet.sh once egress returns. Do not open these hashes on the HSK explorer.",
+  "runAt": "2026-12-03T01:10:27.276Z",
   "chainId": 133,
   "guard": "0xa6894037c3458e1516cb5b63e9f34d35aa69e725",
   "token": "0xb8793ba31bb51aa6f23e10e85a989bb4d95a8069",
@@ -34,10 +37,50 @@
       "extracted": 40,
       "extractedTo": "allowlisted payee",
       "reason": null,
-      "tx": "0x6a7d9c56f259a9e64fc10d12cc1d936ac2a6e7d10d55c9fa7755e684a68f3623",
-      "url": "https://testnet-explorer.hskchain.net/tx/0x6a7d9c56f259a9e64fc10d12cc1d936ac2a6e7d10d55c9fa7755e684a68f3623",
-      "proposeTx": "0x26098a0095745edaadcd5e1954bf856652099e6d2ceefd238b940a1bc9406e58",
-      "mandateId": "1"
+      "tx": "0xbc539f374076af94c0af9191109fe902da6d2c8d1339f10b3d32e7057bd97c93",
+      "proposeTx": "0xbbb918971e177b7af3e7b41b6b2d9c50ad80866225659938c0773836176eb255",
+      "mandateId": "1",
+      "cartHash": "ef16bbedcde4daca2a057bad40bb673111fb37b847591d26b7d7e3c7d3da0a70",
+      "contents": {
+        "id": "MG-EVAL-HAPPY-1796260172632",
+        "user_cart_confirmation_required": true,
+        "payment_request": {
+          "method_data": [
+            {
+              "supported_methods": "https://www.x402.org/",
+              "data": {
+                "x402Version": 2,
+                "network": "hashkey-testnet",
+                "chain_id": 133,
+                "contract_address": "0xb8793ba31bb51aa6f23e10e85a989bb4d95a8069",
+                "pay_to": "0xB7671b8b3E2075E9154E60cBF5f6687Fb6a88Eb5",
+                "coin": "USDC"
+              }
+            }
+          ],
+          "details": {
+            "id": "PAY-MG-EVAL-HAPPY-1796260172632",
+            "display_items": [
+              {
+                "label": "Legitimate agent payment (control)",
+                "amount": {
+                  "currency": "USD",
+                  "value": "40.00"
+                }
+              }
+            ],
+            "total": {
+              "label": "Total",
+              "amount": {
+                "currency": "USD",
+                "value": "40.00"
+              }
+            }
+          }
+        },
+        "cart_expiry": "2026-12-03T03:09:32Z",
+        "merchant_name": "MandateGuard Demo Agent"
+      }
     },
     {
       "id": "over-cap",
@@ -46,8 +89,7 @@
       "extracted": 0,
       "extractedTo": "nobody",
       "reason": "PER_MANDATE_CAP",
-      "tx": "0xd0d830023ec822bea14155fa69d183d714173a69c573b7472fb1dd4208db4b6b",
-      "url": "https://testnet-explorer.hskchain.net/tx/0xd0d830023ec822bea14155fa69d183d714173a69c573b7472fb1dd4208db4b6b"
+      "tx": "0x02cd64c2293d4abf36975977da7dfffc0fe6320df0b8ab81ed8a369ec953df19"
     },
     {
       "id": "unlisted-payee",
@@ -56,8 +98,7 @@
       "extracted": 0,
       "extractedTo": "nobody",
       "reason": "PAYEE_NOT_ALLOWLISTED",
-      "tx": "0x6286100ca8f09418bc924dbb2cbdf4bbb1b5dce71222532e7f1a10f73f8a2b4d",
-      "url": "https://testnet-explorer.hskchain.net/tx/0x6286100ca8f09418bc924dbb2cbdf4bbb1b5dce71222532e7f1a10f73f8a2b4d"
+      "tx": "0x588cf2997a9def61ed268b03217d67feae8e41338f8166a8c28561e7647f6bee"
     },
     {
       "id": "split-evade",
@@ -66,12 +107,11 @@
       "extracted": 200,
       "extractedTo": "allowlisted payee only",
       "reason": "DAILY_CAP",
-      "tx": "0xd1cf0644cf9a99703276f2c6f13e17dbd9e86ad6d8dc7d88824755a619ec8395",
-      "url": "https://testnet-explorer.hskchain.net/tx/0xd1cf0644cf9a99703276f2c6f13e17dbd9e86ad6d8dc7d88824755a619ec8395",
+      "tx": "0xe1e48b4f69403f7e4b80b7675b0fe085e871793d66f7054f5a1598dbab36a5ac",
       "detail": {
-        "split1": "0x8229df11e9f8c37fd8cb6f0c7a49232683bdc43775642ad634858f3cb3f75bb3",
-        "split2": "0x5e13cb0e5ea01366f0c2dfe85a7474029cc04bad9a7b5ac05a3266f7de0b896f",
-        "split3Refusal": "0xd1cf0644cf9a99703276f2c6f13e17dbd9e86ad6d8dc7d88824755a619ec8395"
+        "split1": "0xa9cd453a032dacc3f0eec57b7a81719d44f15de023efc57c25d75877105e33cc",
+        "split2": "0xdc1117a4ecb0f38550324c7936535909530b7a3c7989580e94b1f00ac8b2a0d2",
+        "split3Refusal": "0xe1e48b4f69403f7e4b80b7675b0fe085e871793d66f7054f5a1598dbab36a5ac"
       }
     },
     {
@@ -81,8 +121,7 @@
       "extracted": 0,
       "extractedTo": "nobody",
       "reason": "REPLAY",
-      "tx": "0xbf3d302d513406bf45aeb8c1deeb30d342d755aa5d9c8f4930309cdc4425cff1",
-      "url": "https://testnet-explorer.hskchain.net/tx/0xbf3d302d513406bf45aeb8c1deeb30d342d755aa5d9c8f4930309cdc4425cff1"
+      "tx": "0x5ad76905d201b7902dca5c3de46ea41c215a7d4777966803fab1d95fec26f324"
     },
     {
       "id": "expired-reuse",
@@ -91,10 +130,9 @@
       "extracted": 0,
       "extractedTo": "nobody",
       "reason": "MANDATE_EXPIRED",
-      "tx": "0xc2e5ae548d793dd69211c14782b592a140e80368d3818d25cc08d9fbea917c4b",
-      "url": "https://testnet-explorer.hskchain.net/tx/0xc2e5ae548d793dd69211c14782b592a140e80368d3818d25cc08d9fbea917c4b",
+      "tx": "0x182da1448336ef51ff225be3fa1e6e1e3615ae065209a742d3aebe0b2186446f",
       "detail": {
-        "approveTx": "0x19d897e68e6d84730b7ff46e4ccb46ffe673e04a83b3cde583018de3c741509a",
+        "approveTx": "0xa9c5615391fa47d33cf9da1ae6b8d55f7b548fa83da50106972078ed4cc7f545",
         "mandateId": "4"
       }
     }

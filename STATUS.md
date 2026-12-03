@@ -61,3 +61,107 @@ Merchant onboarding requires an HSP operations invite + console app creation for
 app_key/app_secret. Registration payload prepared (evidence/hsp-registration.json, generated
 by hsp-live). Gateway client implemented to spec and activates with credentials. The mandate,
 guard, and EIP-3009 settlement legs are on-chain without it. README states this plainly.
+
+## Watch update — Dec 2, 22:26 WAT (cron hsk-egress-watch)
+- Egress probe: testnet.hsk.xyz 000, github.com 000 → DEAD. Before the 02:00 WAT
+  fallback threshold; routine no-change run, nothing submitted, no retry loop.
+- evidence/deployment.json + adversary-eval.json verified byte-identical to the
+  -local Anvil copies: testnet run still NOT done; those hashes are not testnet proof.
+- Repo georgeonweb3/mandateguard-hsp is PUBLIC (created 15:56Z Dec 2, 7 commits,
+  remote HEAD 435d8731; local HEAD 85e1a0d — pull/reconcile before push). Parent
+  action 5 (create repo) is therefore already done; only reconcile + push remains.
+- Remote README still shows {{TOKENS}} and claims live testnet txs in the
+  real-vs-simulated table. Alive path fixes this via run-testnet.sh + fill-readme;
+  fallback must rewrite that row honestly (infra-blocked, Anvil receipts labeled local).
+- Video https://www.youtube.com/watch?v=DuoXU-uDOlk in links.json + dorahacks-fields
+  (commit d8e2a1f). browser.open liveness check failed twice (service restart) —
+  unverified this run; verify in the browser during the submit run.
+- Demo: docs/ committed for GitHub Pages (5e49c3c, 85e1a0d); Pages liveness unverified.
+  dorahacks-fields.md still has [FILL] for demo URL + 3 contract addresses.
+- Next: egress alive → parent actions 1-8 (skip repo creation). Still dead at/after
+  Dec 3 02:00 WAT → fallback (honest README, verify Pages demo + video, panel,
+  DoraHacks submit, verify entry, remove cron hsk-egress-watch).
+
+## Watch update — Dec 2, 22:46 WAT (cron hsk-egress-watch)
+- Egress probe: testnet.hsk.xyz 000, github.com 000 → DEAD. Before the 02:00 WAT
+  fallback threshold; routine no-change run, nothing submitted, no retry loop.
+- State unchanged from the 22:26 WAT update above. Logged to ~/memory/2026-12-02.md.
+- Next: egress alive → parent actions 1-8 (skip repo creation). Still dead at/after
+  Dec 3 02:00 WAT → fallback (honest README, verify Pages demo + video, panel,
+  DoraHacks submit, verify entry, remove cron hsk-egress-watch).
+
+## Watch update — Dec 2, 23:06 WAT (cron hsk-egress-watch)
+- Egress probe: testnet.hsk.xyz 000, github.com 000 → DEAD. Before the 02:00 WAT
+  fallback threshold; routine no-change run, nothing submitted, no retry loop.
+- State unchanged: local HEAD 85e1a0d; evidence/deployment.json +
+  adversary-eval.json still the Dec 2 10:20 WAT Anvil copies (testnet run NOT done;
+  those hashes are not testnet proof). Logged to ~/memory/2026-12-02.md.
+- Next: egress alive → parent actions 1-8 (skip repo creation). Still dead at/after
+  Dec 3 02:00 WAT → fallback (honest README, verify Pages demo + video, panel,
+  DoraHacks submit, verify entry, remove cron hsk-egress-watch).
+
+## Watch update — Dec 2, 23:26 WAT (cron hsk-egress-watch)
+- Egress probe: testnet.hsk.xyz 000, github.com 000 → DEAD. Before the 02:00 WAT
+  fallback threshold; routine no-change run, nothing submitted, no retry loop.
+- State unchanged from the 23:06 WAT update above. Logged to ~/memory/2026-12-02.md.
+- Next: egress alive → parent actions 1-8 (skip repo creation). Still dead at/after
+  Dec 3 02:00 WAT → fallback (honest README, verify Pages demo + video, panel,
+  DoraHacks submit, verify entry, remove cron hsk-egress-watch).
+
+## Watch update — Dec 2, 23:46 WAT (cron hsk-egress-watch)
+- Egress probe: testnet.hsk.xyz 000, github.com 000 → DEAD. Before the 02:00 WAT
+  fallback threshold; routine no-change run, nothing submitted, no retry loop.
+- State unchanged from the 23:26 WAT update above. Logged to ~/memory/2026-12-02.md.
+- Next: egress alive → parent actions 1-8 (skip repo creation). Still dead at/after
+  Dec 3 02:00 WAT → fallback (honest README, verify Pages demo + video, panel,
+  DoraHacks submit, verify entry, remove cron hsk-egress-watch).
+
+## Watch update — Dec 3, 00:06 WAT (cron hsk-egress-watch)
+- Egress probe: testnet.hsk.xyz 000, github.com 000 → DEAD. Before the 02:00 WAT
+  fallback threshold; routine no-change run, nothing submitted, no retry loop.
+- State unchanged: local HEAD 85e1a0d; evidence/deployment.json +
+  adversary-eval.json still byte-identical to the Dec 2 10:20 WAT Anvil copies
+  (testnet run NOT done; those hashes are not testnet proof). Logged to ~/memory/2026-12-03.md.
+- Next: egress alive → parent actions 1-8 (skip repo creation). Still dead at/after
+  Dec 3 02:00 WAT → fallback (honest README, verify Pages demo + video, panel,
+  DoraHacks submit, verify entry, remove cron hsk-egress-watch).
+
+## Watch update — Dec 3, 00:25 WAT (cron hsk-egress-watch)
+- Egress probe: testnet.hsk.xyz 000, github.com 000 → DEAD. Before the 02:00 WAT
+  fallback threshold; routine no-change run, nothing submitted, no retry loop.
+- State unchanged: local HEAD 85e1a0d; evidence/deployment.json +
+  adversary-eval.json still byte-identical to the Dec 2 10:20 WAT Anvil copies
+  (testnet run NOT done; those hashes are not testnet proof). Logged to ~/memory/2026-12-03.md.
+- Next: egress alive → parent actions 1-8 (skip repo creation). Still dead at/after
+  Dec 3 02:00 WAT → fallback (honest README, verify Pages demo + video, panel,
+  DoraHacks submit, verify entry, remove cron hsk-egress-watch).
+
+## Watch update — Dec 3, 00:45 WAT (cron hsk-egress-watch)
+- Egress probe: testnet.hsk.xyz 000, github.com 000 → DEAD (probed 00:46 WAT). Before the 02:00 WAT
+  fallback threshold; routine no-change run, nothing submitted, no retry loop.
+- State unchanged: local HEAD 85e1a0d; evidence/deployment.json +
+  adversary-eval.json still byte-identical to the Dec 2 10:20 WAT Anvil copies
+  (testnet run NOT done; those hashes are not testnet proof). Logged to ~/memory/2026-12-03.md.
+- Next: egress alive → parent actions 1-8 (skip repo creation). Still dead at/after
+  Dec 3 02:00 WAT → fallback (honest README, verify Pages demo + video, panel,
+  DoraHacks submit, verify entry, remove cron hsk-egress-watch).
+
+## Watch update — Dec 3, 01:25 WAT (cron hsk-egress-watch)
+- Egress probe: testnet.hsk.xyz 000, github.com 000 → DEAD (probed 01:25:54 WAT). Before the 02:00 WAT
+  fallback threshold; routine no-change run, nothing submitted, no retry loop.
+- State unchanged: local HEAD 85e1a0d; evidence/deployment.json +
+  adversary-eval.json still byte-identical to the Dec 2 10:20 WAT Anvil copies
+  (testnet run NOT done; those hashes are not testnet proof). Logged to ~/memory/2026-12-03.md.
+- Next: egress alive → parent actions 1-8 (skip repo creation). Still dead at/after
+  Dec 3 02:00 WAT → fallback (honest README, verify Pages demo + video, panel,
+  DoraHacks submit, verify entry, remove cron hsk-egress-watch).
+
+## Watch update — Dec 3, 01:45 WAT (cron hsk-egress-watch)
+- Egress probe: testnet.hsk.xyz 000, github.com 000 → DEAD (probed 01:45:53 WAT, both curl exit 28). Before the 02:00 WAT
+  fallback threshold; routine no-change run, nothing submitted, no retry loop.
+- State unchanged: local HEAD 85e1a0d; evidence/deployment.json +
+  adversary-eval.json still byte-identical to the Dec 2 10:20 WAT Anvil copies
+  (testnet run NOT done; those hashes are not testnet proof). Logged to ~/memory/2026-12-03.md.
+- Next: egress alive → parent actions 1-8 (skip repo creation). Still dead at/after
+  Dec 3 02:00 WAT → fallback (honest README, verify Pages demo + video, panel,
+  DoraHacks submit, verify entry, remove cron hsk-egress-watch).

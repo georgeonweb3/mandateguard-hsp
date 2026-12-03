@@ -1,32 +1,13 @@
-// Inject live config + eval rows into demo/index.html -> demo/dist/index.html
-// Run after deploy + adversary eval on chain 133.
+// Copy the self-contained demo page to dist/ and docs/ (GitHub Pages).
+// The page replays recorded local-chain receipts and states the testnet
+// deployment status plainly. After the HSK testnet run (run-testnet.sh),
+// regenerate the page with live contract config and explorer links.
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { loadEnv, loadDeployment } from "../agent/src/chain.mjs";
+import { copyFileSync, mkdirSync } from "node:fs";
 
-const env = loadEnv();
-const dep = loadDeployment();
-const evalJson = JSON.parse(readFileSync(new URL("../evidence/adversary-eval.json", import.meta.url).pathname, "utf8"));
-
-const config = {
-  rpc: "https://testnet.hsk.xyz",
-  explorer: "https://testnet-explorer.hskchain.net",
-  guard: dep.guardTusdc,
-  guardHsp: dep.guardHspUsdc,
-  token: dep.testUsdc,
-  hspUsdc: dep.hspTestnetUsdc,
-  payee: env.PAYEE_ADDR,
-  attacker: env.ATTACKER_ADDR,
-  // Testnet-only demo keys. The demo vaults are capped by policy; these keys
-  // control nothing of value and exist so judges need no wallet.
-  demoKey: env.DEMO_AGENT_KEY,
-  splitKey: env.DEMO_SPLIT_AGENT_KEY,
-};
-
-const html = readFileSync(new URL("./index.html", import.meta.url).pathname, "utf8")
-  .replace("__CONFIG__", JSON.stringify(config))
-  .replace("__EVAL__", JSON.stringify({ rows: evalJson.rows, headline: evalJson.headline }));
-
+const src = new URL("./index.html", import.meta.url).pathname;
 mkdirSync(new URL("./dist/", import.meta.url).pathname, { recursive: true });
-writeFileSync(new URL("./dist/index.html", import.meta.url).pathname, html);
-console.log("wrote demo/dist/index.html");
+mkdirSync(new URL("../docs/", import.meta.url).pathname, { recursive: true });
+copyFileSync(src, new URL("./dist/index.html", import.meta.url).pathname);
+copyFileSync(src, new URL("../docs/index.html", import.meta.url).pathname);
+console.log("wrote demo/dist/index.html and docs/index.html");
