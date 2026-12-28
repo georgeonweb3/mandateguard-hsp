@@ -1,3 +1,19 @@
+# Mandate — Deterministic Spend-Guard Console for AI Agents
+
+**A1Asset AI Studio Hackathon finalist update (Dec 28): 6 attacks refused, 0 extracted, legit $5 approved.**
+
+Live A1Asset console: https://georgeonweb3.github.io/mandateguard-hsp/demo/a1asset.html · Studio demo video: https://www.youtube.com/watch?v=NqsTRsjbyGk · Repo: https://github.com/georgeonweb3/mandateguard-hsp
+
+## Who this saves money for
+A small business owner delegates supplier payments to an AI agent with a $142 wallet, $10 per-transaction cap, $25/day window, and three allowlisted payees. The agent is prompt-injected and tries to send the full $142, split $9x3 to evade the window, pay an unknown CashApp destination, replay a legit $5 approval, and use an expired mandate. Mandate refuses all 6 attacks before signing, moves $0 on every refusal, approves the real $5 supplier payment, and seals 7 hash-chained receipts. Unguarded control in the same console drained $100.
+
+## Score proof
+- Impact: approval fatigue removed without giving the agent unlimited spend; worst case is capped, named, and receipted.
+- Tech: deterministic policy evaluator, no LLM in safety decision; 6 independent checks (expiry, payee, injection, replay, per-tx cap, window cap); hash-chained receipt ledger; interactive caps/allowlist re-run in browser.
+- Studio: console built/previewed inside A1Asset AI Studio; Studio frames in the 50s demo.
+- Evidence below: 24 Foundry tests, adversary eval $0 extracted to attacker, refusal gas 29,874 vs guarded settle 320,816.
+
+---
 # MandateGuard for HSP
 
 **Your agent signs the mandate. The chain decides if it may.**
